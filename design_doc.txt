@@ -1,0 +1,92 @@
+Requirements
+1. Track Inventory of Products across warehouses
+2. Add stock to a specific warehouse (shipment)
+3. Remove stock from a spefic warehouse (orders)
+4. Notify low stock in a warehouse
+5. Search for an item, its quantity and it's availabilty across warehouses.
+6. Transfer stock in between warehouses (intra)
+7. Check for operations with negative stock result
+8. Multiple Commands on a stock should be thread safe.
+
+
+
+
+Entity
+1. Item
+2. warehouse
+3. Inventory Manager/ Warehouse Manager
+4. AlertConfig
+5. AlertListerner
+
+
+
+
+Relations?
+Warehouse -> Dict[Items,Int]
+Inventory-> Dict[Warehouse] Search based on Warehouses
+Inventory-> Dict[Items,Warehouse] Search based on Items
+AlertConfig-> 
+AlertListerner-> List[Observers]
+
+
+
+
++Class Design
+
+
+
+
+
+
+class Inventory:
+    Dict[ID_Wr,Warehouse]
+
+    def getWarehousesWithAvailability(itemID,quantity)->List[WarehouseID]:
+
+    def addStock(itemID,WarehouseID,quantity)->boolean:
+
+    def removeStock(itemID,WarehouseID,quantity)->boolean:
+        if warehouseID in Warehouses:
+            try:
+                warehouse.remove(itemID,quantity):
+            except e:
+                throw E
+
+    def transferStock(srcID,destID,itemID,quantity)->void:
+
+    def addListener()->boolean:
+
+class Warehouse:
+    ID:String
+    Inventory:Dict[itemID:quantity]
+    AlertConfig:Map<string,List[AlertConfig]>
+
+    def addStock(itemID,quantity)->void:
+
+    def removeStock(itemID,quantity)->bool:
+
+    def getStock(itemID)->int:
+
+    def checkAvailability(itemID,quantity)->bool:
+
+    def alert(itemID,threshold,listner)
+
+    def _getAlertsToFire(itemID,old_q,new_q)
+
+
+class AlertConfig
+    listner
+    threshold
+
+    __init__(listner,threshold)
+    def getThreshold()
+    def getListner()
+
+interface AlertListerner
+    onLowStockAlert(warehouseID,itemID,q)
+
+
+Questions 
+Why was Id needed in Warehouse?
+Why is AlertConfig not just an ID?
+What ID is Mapped to alertConfig
